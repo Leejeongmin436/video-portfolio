@@ -27,8 +27,8 @@ section:has(.ctl button:not(.i)) h2{bottom:calc(var(--pad) + 46px)}
 #days .stage{inset:9vh 0 14vh;-webkit-mask:linear-gradient(90deg,transparent 7%,#000 24%,#000 76%,transparent 93%);mask:linear-gradient(90deg,transparent 7%,#000 24%,#000 76%,transparent 93%);touch-action:pan-y}
 .who{position:absolute;z-index:2;inset:auto 0 calc(var(--pad) + 28px);font-size:17px;text-align:center;pointer-events:none}
 .showparts .who{visibility:hidden}
-/* 포효 이펙트가 제목과 아이콘까지 번지지 않게 네모 화면 안에서만 보인다 */
-#imoogi .stage{inset:10vh 6vw 17vh;overflow:hidden;background:#3e464a}
+/* 포효 이펙트가 제목과 아이콘까지 번지지 않게 보이지 않는 네모 안에서만 나오고, 위아래 끝은 서서히 사라진다 */
+#imoogi .stage{inset:10vh 0 17vh;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 #milka .stage{bottom:64px}
 #milka .ctl{display:none}
 /* 아래로 까딱이는 화살표. 누르면 다음 작품으로 간다. 첫 화면에서는 글자가 다 내려온 뒤 나타난다 */
@@ -99,7 +99,7 @@ svg{width:22px;height:22px;fill:currentColor;display:block}
 footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font-size:13px}
 @media(max-width:700px){
  .stage,.set,#monsters .set{inset:84px 0 148px}
- #imoogi .stage{inset:84px 16px 148px}
+ #imoogi .stage{inset:84px 0 148px}
  #milka .stage{bottom:64px}
  .word{inset:var(--pad) 0 64px;width:78vw}
  section:not(#milka) .down{bottom:66px}
@@ -178,7 +178,7 @@ footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font
 
 <section id="imoogi" data-work style="--bg:#4a5358;--ink:#fff">
   <div class="top"><h2>KUMI 이무기</h2></div>
-  <div class="stage" data-k="imoogi" data-a="idle" data-v="-2300,-1975,7500,3760"></div>
+  <div class="stage" data-k="imoogi" data-a="idle" data-v="-2800,-1975,8500,3760"></div>
   <div class="ctl" data-b="idle:대기,chase_attack2:추격,chase_start:포효"></div>
 </section>
 
