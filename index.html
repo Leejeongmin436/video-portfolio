@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Jeongmin Lee Video Portfolio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400&family=Jua&display=swap">
+<link rel="stylesheet" href="spine-player.min.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;overscroll-behavior-x:none}
+section{scroll-snap-align:start}
+body{margin:0;background:#08151d;font:400 15px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+h2,p{margin:0}
+h2{font-weight:300;letter-spacing:-.02em;line-height:1.2}
+h2{font-size:clamp(20px,1.7vw,26px)}
+section{--pad:clamp(18px,2.6vw,40px);background:var(--bg);color:var(--ink);position:relative;height:100vh;height:100svh;min-height:540px;overflow:clip}
+/* 글과 버튼은 네 구석에만 두고 가운데는 캐릭터가 화면 높이를 다 쓴다 */
+h2{position:absolute;z-index:2;left:var(--pad);bottom:calc(var(--pad) + 8px);pointer-events:none}
+section:has(.ctl button:not(.i)) h2{bottom:calc(var(--pad) + 46px)}
+.word{position:absolute;inset:24px 0 60px;width:min(54vw,860px);margin-inline:auto;color:#8189ad}
+.word svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:30}
+.showparts .word{visibility:hidden}
+.yt{position:absolute;z-index:2;top:calc(var(--pad) - 8px);right:calc(var(--pad) - 11px)}
+.stage,.set{position:absolute;inset:12vh 0}
+#days .stage{inset:9vh 0 14vh;-webkit-mask:linear-gradient(90deg,transparent 7%,#000 24%,#000 76%,transparent 93%);mask:linear-gradient(90deg,transparent 7%,#000 24%,#000 76%,transparent 93%);touch-action:pan-y}
+.who{position:absolute;z-index:2;inset:auto 0 calc(var(--pad) + 28px);font-size:17px;text-align:center;pointer-events:none}
+.showparts .who{visibility:hidden}
+#imoogi .stage{inset:0}
+#milka .stage{bottom:64px}
+#milka .ctl{display:none}
+/* 아래로 까딱이는 화살표. 누르면 다음 작품으로 간다. 첫 화면에서는 글자가 다 내려온 뒤 나타난다 */
+.down{position:absolute;z-index:2;bottom:4px;left:50%;translate:-50%;width:64px;height:52px;display:grid;place-items:center;color:var(--ink)}
+.down.up{top:-4px;bottom:auto!important;rotate:180deg}
+#milka .down{animation:show .5s 2s both}
+.down svg{width:34px;height:34px;animation:nod 1.6s ease-in-out infinite}
+@keyframes show{from{opacity:0}}
+@keyframes nod{50%{translate:0 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#milka .down,.down svg{animation:none}}
+.set{display:flex;justify-content:center;gap:0;padding-inline:var(--pad)}
+.set .stage{position:relative;inset:auto;height:100%;flex:0 1 auto;aspect-ratio:var(--ar)}
+.stage .spine-player,.stage>div{position:absolute;inset:0;width:100%;height:100%;background:none!important}
+.stage canvas{pointer-events:none;background:none!important}
+#days .stage{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage canvas.rig{position:absolute;inset:0;width:100%;height:100%}
+.bones .spine-player{opacity:.5}
+.stage::before{content:attr(data-msg);position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:.7}
+.stage.on::before{content:none}
+.parts{position:absolute;inset:72px 0 130px;padding-inline:var(--pad);display:flex;flex-wrap:wrap;gap:14px;align-content:center;align-items:center;justify-content:center;overflow:auto}
+.showparts .stage,.showparts .phone{visibility:hidden}
+.ctl{position:absolute;z-index:2;inset:auto calc(var(--pad) - 11px) calc(var(--pad) - 8px) var(--pad);display:flex;align-items:center;gap:20px;pointer-events:none}
+.ctl button,.yt{font:inherit;display:grid;place-items:center;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;pointer-events:auto}
+.ctl button{padding:0;min-width:28px;opacity:.6}
+.ctl button:hover,.ctl button[aria-pressed=true]{opacity:1}
+.ctl button[aria-pressed=true]:not(.i){text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.ctl button.i,.yt{width:44px;opacity:.6}
+.ctl .i{margin-left:-20px}
+.ctl .i:first-child,.ctl button:not(.i)+.i{margin-left:auto}
+.ctl button.i:hover,.yt:hover,.ctl .i[aria-pressed=true]{opacity:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+svg{width:22px;height:22px;fill:currentColor;display:block}
+#kumi .stage{inset:auto 0 13%;margin-inline:auto;height:68%;max-width:100%;aspect-ratio:var(--ar)}
+#kumi .stage{--m:radial-gradient(ellipse 52% 48% at 100% 86%,transparent 48%,#000 100%),linear-gradient(0deg,transparent,#000 16%);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+.phone{--h:min(79vh - 24px,(100vw - 72px)/.5686);box-sizing:content-box;position:absolute;inset:0;margin:auto;height:var(--h);width:calc(var(--h)*.5686);border:12px solid #15171a;border-radius:52px;background:#15171a;box-shadow:0 0 0 2px #565b60,0 24px 60px #0005}
+.phone::before,.phone i{content:"";position:absolute;z-index:-1;width:4px;background:#3a3e42;border-radius:2px}
+.phone::before{right:-17px;top:24%;height:11%}
+.phone i{left:-17px;top:20%;height:8%}
+.phone i+i{top:30%}
+.phone::after{content:"";position:absolute;z-index:1;top:12px;left:50%;translate:-50%;width:26%;height:22px;border-radius:11px;background:#15171a}
+.start{position:absolute;z-index:1;left:50%;bottom:2.2%;translate:-50%;width:54%;aspect-ratio:560/210;padding:1.2% 0 0;border:0;background:url("data:image/webp;base64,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") center/100% 100%;color:#4a2a12;font:400 calc(var(--h)*.041)/1 "Jua","Apple SD Gothic Neo",sans-serif;cursor:pointer;transition:scale .18s cubic-bezier(.3,1.9,.5,1),filter .12s}
+.start:hover{scale:1.05;filter:brightness(1.06)}
+.start:active{scale:.93;filter:brightness(.9);transition-duration:.05s}
+.showparts .start,.showparts .logo{visibility:hidden}
+.logo{position:absolute;z-index:1;left:50%;top:18%;translate:-50%;width:76%;height:auto;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 4px #1a2a1050);animation:float 2.8s ease-in-out infinite alternate}
+.logo path{stroke-linecap:round;stroke-linejoin:round}
+.logo .o{fill:none;stroke:#1a0f08}
+.logo .o g g{fill:#1a0f08}
+.logo .b,.logo .b g g{fill:#fff8e0;stroke:#fff8e0}
+.logo .b>g>path{fill:none}
+.logo .d{fill:none;stroke:#b8742f}
+.logo .f{fill:none;stroke:url(#gold)}
+.logo .h{stroke:none}
+.logo .k{stroke:#1a0f08}
+@keyframes float{from{transform:translateY(-1.5%)}to{transform:translateY(6%)}}
+@media(prefers-reduced-motion:reduce){.logo{animation:none}}
+#capi .stage{inset:0;border-radius:40px;background:#c0cc6c;overflow:hidden}
+#monsters .set{inset:14vh 0 17vh}
+#monsters .stage{margin-inline:-4.4vw}
+#monsters .stage:first-child{margin-left:0}
+#monsters .stage:last-child{margin-right:-7vw}
+footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font-size:13px}
+@media(max-width:700px){
+ .stage,.set,#monsters .set{inset:84px 0 148px}
+ #milka .stage{bottom:64px}
+ .word{inset:var(--pad) 0 64px;width:78vw}
+ section:not(#milka) .down{bottom:66px}
+ #days .stage{inset:60px 0 190px;-webkit-mask:none;mask:none}
+ #kumi .stage{height:auto;width:100%;bottom:22%}
+ .phone{--h:min(100svh - 264px,(100vw - 96px)/.5686);inset:72px 0 136px}
+ .who{bottom:calc(var(--pad) + 113px)}
+ .ctl{gap:16px}
+ .ctl .i{margin-left:-16px}
+ .set{flex-wrap:wrap;align-content:center}
+ .set .stage{height:auto;flex:0 0 calc(100%/var(--m,2))}
+ #monsters .stage:nth-child(n){margin-inline:0;flex:0 0 calc(var(--ar)*47%)}
+}
+</style>
+</head>
+<body>
+
+<section id="milka" data-work data-word="PORTFOLIO" style="--bg:#1f2233;--ink:#fff">
+  <div class="top"></div>
+  <div class="stage" data-k="milka" data-a="transform" data-v="-2480,-420,4960,7300"></div>
+  <div class="ctl"></div>
+</section>
+
+<section id="milka2" data-work style="--bg:#5d6b78;--ink:#fff">
+  <div class="top" data-yt="mWpVX_B5wPY"><h2>밀카</h2></div>
+  <div class="stage" data-k="milka_shy" data-a="223" data-v="-765,-173,1740,4746"></div>
+  <div class="ctl"></div>
+</section>
+
+<section id="milka1" data-work style="--bg:#474c61;--ink:#fff">
+  <div class="top"><h2>밀카 변신 후</h2></div>
+  <div class="stage" data-k="milka_white" data-a="idle" data-v="-1720,-287,3240,6878"></div>
+  <div class="ctl"></div>
+</section>
+
+<section id="kumi" data-work style="--bg:#08151d;--ink:#eef6f6">
+  <div class="top" data-yt="s6-2x_M4PaI"><h2>KUMI 시작화면</h2></div>
+  <div class="stage" data-k="kumi" data-a="Start" data-v="-2230,-20,4260,4060"></div>
+  <div class="ctl"></div>
+</section>
+
+<section id="moa" data-work style="--bg:#1d3b26;--ink:#fdf3dc">
+  <div class="top" data-yt="gHS6n7hlSB8"><h2>어린 모아</h2></div>
+  <div class="stage" data-k="moa" data-a="final" data-v="-930,-900,4620,6420"></div>
+  <div class="ctl" data-b="final:연기,idle:대기"></div>
+</section>
+
+<section id="scorpion" data-work style="--bg:#33271f;--ink:#f3e6d8">
+  <div class="top" data-yt="dOTLdhoMbkc"><h2>전갈</h2></div>
+  <div class="stage" data-k="scorpion" data-a="final" data-v="-1600,2110,3680,4150"></div>
+  <div class="ctl"></div>
+</section>
+
+<section id="quaggan" data-work style="--bg:#c3cccd;--ink:#14262b">
+  <div class="top" data-yt="HdGry9sa81I"><h2>쿼간</h2></div>
+  <div class="stage" data-k="quaggan" data-a="walk" data-v="-2950,-260,4960,4120"></div>
+  <div class="ctl" data-b="walk:걷기,walk3:빠른 걷기,idle:대기"></div>
+</section>
+
+<section id="monsters" data-work style="--bg:#d8d3c8;--ink:#211d18">
+  <div class="top" data-yt="Zc0z9RBvQKM"><h2>KUMI 몬스터</h2></div>
+  <div class="set">
+    <div class="stage" data-k="mon10" data-a="attack" data-m="walk=walk1,attack=attack,idle=idle" data-v="-480,-40,960,1220"></div>
+    <div class="stage" data-k="samurai" data-a="attack_2" data-m="walk=walk,attack=attack_2,idle=idle" data-v="-1765,654,1430,1220"></div>
+    <div class="stage" data-k="archer" data-a="attack" data-m="walk=walk1,attack=attack,idle=idle" data-v="-460,-40,900,1220"></div>
+    <div class="stage" data-k="guard" data-a="attack2" data-m="walk=walk,attack=attack2,idle=idle" data-v="-458,-40,1710,1220"></div>
+  </div>
+  <div class="ctl" data-b="attack:공격,walk:걷기,idle:대기"></div>
+</section>
+
+<section id="imoogi" data-work style="--bg:#4a5358;--ink:#fff">
+  <div class="top"><h2>KUMI 이무기</h2></div>
+  <div class="stage" data-k="imoogi" data-a="idle" data-v="-2800,-2850,8500,5150"></div>
+  <div class="ctl" data-b="idle:대기,chase_attack2:추격,chase_start:포효"></div>
+</section>
+
+<section id="days" data-work style="--bg:#b9bfb5;--ink:#1c211b">
+  <div class="top" data-yt="vNN0ftyrZpw"><h2>49days</h2></div>
+  <div class="stage" data-k="days" data-a="walk" data-v="-430,-150,860,760" data-names="플레이어,나란,얀,래시,핀,레이,세오,리브,키룩스,테오른,클로드,센,골디"></div>
+  <div class="ctl" data-b="walk:걷기,idle:대기"></div>
+</section>
+
+<section id="capi" data-work style="--bg:#5f8161;--ink:#fff">
+  <div class="top" data-yt="xuSQ8rsp55Q"><h2>카피바라 보물 분배 센터</h2></div>
+  <div class="phone"><i></i><i></i><div class="stage" data-k="capi" data-a="Sleep2" data-v="-715,-590,1450,2550"></div><svg class="logo" viewBox="0 0 400 180" role="img" aria-label="카피바라 보물 분배 센터"><defs><linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="94"><stop stop-color="#f8e2a0"/><stop offset=".45" stop-color="#f1c564"/><stop offset="1" stop-color="#e0a04c"/></linearGradient></defs><g class="b"><g transform="translate(4 14) rotate(-7 45 45) scale(0.9)"><path d="M10 19Q50 8 49 32Q47 70 17 91M9 56Q28 51 44 52M78 17Q74 50 78 84M78 50H92" stroke-width="49.5"/></g><g transform="translate(95 6) rotate(3 45 45) scale(0.9)"><path d="M10 24Q32 17 57 23M19 24Q23 50 18 75M47 24Q43 50 48 75M8 78Q32 85 59 77M84 17Q80 50 84 85" stroke-width="51.0"/></g><g transform="translate(192 4) rotate(-2 47 47) scale(0.94)"><path d="M96 15Q92 50 96 86M96 50H110M9 31Q4 58 10 71Q17 87 36 87Q55 87 62 71Q68 58 63 31M9 57Q36 61 63 57" stroke-width="50.7"/><g stroke-width="28.7"><path d="M36 -31Q8 -32 5 -4Q2 20 6 60H66Q73 34 71 12Q69 -14 54 -24Q46 -30 36 -31ZM31 -48Q18 -54 14 -40Q12 -22 31 -22Q50 -22 48 -40Q45 -54 31 -48ZM30 -49Q18 -52 18 -65Q31 -63 32 -50Z"/><ellipse cx="4" cy="-19" rx="10" ry="7" transform="rotate(-14 4 -19)"/><ellipse cx="61" cy="-24" rx="9" ry="6.5" transform="rotate(16 61 -24)"/></g></g><g transform="translate(307 13) rotate(7 45 45) scale(0.9)"><path d="M12 23Q47 12 48 32Q48 47 30 49Q11 51 11 66Q12 86 53 78M79 17Q75 50 79 84M79 50H93" stroke-width="52.0"/></g><g transform="translate(9 113) rotate(-4 29 29) scale(0.58)"><path d="M25 13Q22 34 27 44Q32 53 50 53Q68 53 73 44Q78 34 75 13M26 31H74M50 56V82M13 85Q50 90 87 85" stroke-width="55.6"/></g><g transform="translate(69 111) rotate(3 31 31) scale(0.62)"><path d="M33 2H67Q75 2 75 9V20Q75 27 67 27H33Q25 27 25 20V9Q25 2 33 2ZM10 43Q50 47 90 43M50 45V58M27 61Q75 55 75 69Q75 78 50 79Q25 80 25 88Q26 99 77 95" stroke-width="49.0"/></g><g transform="translate(145 111) rotate(-3 31 31) scale(0.62)"><path d="M27 1Q24 21 29 29Q34 37 50 37Q66 37 71 29Q76 21 73 1M27 18H73M10 55Q50 60 90 55M50 57V72M25 73Q23 94 42 94H77" stroke-width="50.0"/></g><g transform="translate(207 112) rotate(3 30 30) scale(0.6)"><path d="M11 18Q8 50 11 66Q14 81 27 81Q40 81 43 66Q46 50 43 18M11 48H43M67 15Q64 50 67 86M91 12Q88 50 91 88M67 50H91" stroke-width="54.4"/></g><g transform="translate(282 110) rotate(-3 30 30) scale(0.61)"><path d="M29 14Q28 40 9 56M29 32Q34 47 47 54M49 35H65M67 13Q64 38 67 62M90 10Q87 38 90 66M25 74Q22 92 42 92H88" stroke-width="52.7"/></g><g transform="translate(345 113) rotate(5 29 29) scale(0.58)"><path d="M48 20Q12 13 11 36V64Q12 87 52 79M13 50Q30 47 45 49M82 13Q78 50 82 88M62 50H82" stroke-width="56.6"/></g></g><g class="o"><g transform="translate(4 14) rotate(-7 45 45) scale(0.9)"><path d="M10 19Q50 8 49 32Q47 70 17 91M9 56Q28 51 44 52M78 17Q74 50 78 84M78 50H92" stroke-width="38.4"/></g><g transform="translate(95 6) rotate(3 45 45) scale(0.9)"><path d="M10 24Q32 17 57 23M19 24Q23 50 18 75M47 24Q43 50 48 75M8 78Q32 85 59 77M84 17Q80 50 84 85" stroke-width="39.9"/></g><g transform="translate(192 4) rotate(-2 47 47) scale(0.94)"><path d="M96 15Q92 50 96 86M96 50H110M9 31Q4 58 10 71Q17 87 36 87Q55 87 62 71Q68 58 63 31M9 57Q36 61 63 57" stroke-width="40.1"/><g stroke-width="18.1"><path d="M36 -31Q8 -32 5 -4Q2 20 6 60H66Q73 34 71 12Q69 -14 54 -24Q46 -30 36 -31ZM31 -48Q18 -54 14 -40Q12 -22 31 -22Q50 -22 48 -40Q45 -54 31 -48ZM30 -49Q18 -52 18 -65Q31 -63 32 -50Z"/><ellipse cx="4" cy="-19" rx="10" ry="7" transform="rotate(-14 4 -19)"/><ellipse cx="61" cy="-24" rx="9" ry="6.5" transform="rotate(16 61 -24)"/></g></g><g transform="translate(307 13) rotate(7 45 45) scale(0.9)"><path d="M12 23Q47 12 48 32Q48 47 30 49Q11 51 11 66Q12 86 53 78M79 17Q75 50 79 84M79 50H93" stroke-width="40.9"/></g><g transform="translate(9 113) rotate(-4 29 29) scale(0.58)"><path d="M25 13Q22 34 27 44Q32 53 50 53Q68 53 73 44Q78 34 75 13M26 31H74M50 56V82M13 85Q50 90 87 85" stroke-width="38.4"/></g><g transform="translate(69 111) rotate(3 31 31) scale(0.62)"><path d="M33 2H67Q75 2 75 9V20Q75 27 67 27H33Q25 27 25 20V9Q25 2 33 2ZM10 43Q50 47 90 43M50 45V58M27 61Q75 55 75 69Q75 78 50 79Q25 80 25 88Q26 99 77 95" stroke-width="32.9"/></g><g transform="translate(145 111) rotate(-3 31 31) scale(0.62)"><path d="M27 1Q24 21 29 29Q34 37 50 37Q66 37 71 29Q76 21 73 1M27 18H73M10 55Q50 60 90 55M50 57V72M25 73Q23 94 42 94H77" stroke-width="33.9"/></g><g transform="translate(207 112) rotate(3 30 30) scale(0.6)"><path d="M11 18Q8 50 11 66Q14 81 27 81Q40 81 43 66Q46 50 43 18M11 48H43M67 15Q64 50 67 86M91 12Q88 50 91 88M67 50H91" stroke-width="37.7"/></g><g transform="translate(282 110) rotate(-3 30 30) scale(0.61)"><path d="M29 14Q28 40 9 56M29 32Q34 47 47 54M49 35H65M67 13Q64 38 67 62M90 10Q87 38 90 66M25 74Q22 92 42 92H88" stroke-width="36.3"/></g><g transform="translate(345 113) rotate(5 29 29) scale(0.58)"><path d="M48 20Q12 13 11 36V64Q12 87 52 79M13 50Q30 47 45 49M82 13Q78 50 82 88M62 50H82" stroke-width="39.4"/></g></g><g class="d"><g transform="translate(4 14) rotate(-7 45 45) scale(0.9)"><path d="M10 19Q50 8 49 32Q47 70 17 91M9 56Q28 51 44 52M78 17Q74 50 78 84M78 50H92" transform="translate(0 2.9)" stroke-width="19.5"/></g><g transform="translate(95 6) rotate(3 45 45) scale(0.9)"><path d="M10 24Q32 17 57 23M19 24Q23 50 18 75M47 24Q43 50 48 75M8 78Q32 85 59 77M84 17Q80 50 84 85" transform="translate(0 2.9)" stroke-width="21"/></g><g transform="translate(192 4) rotate(-2 47 47) scale(0.94)"><g class="h"><g fill="#956f62"><ellipse cx="4" cy="-19" rx="10" ry="7" transform="rotate(-14 4 -19)"/><ellipse cx="61" cy="-24" rx="9" ry="6.5" transform="rotate(16 61 -24)"/></g><path d="M36 -31Q8 -32 5 -4Q2 20 6 60H66Q73 34 71 12Q69 -14 54 -24Q46 -30 36 -31Z" fill="#d1a67a"/><path d="M46 -17Q66 -18 68 5Q68 31 45 31Q23 30 23 7Q24 -16 46 -17Z" fill="#ad7a50"/><path d="M7 1L19 -4M35 -7L45 1L55 -9M45 1V11M34 10Q39 19 45 11Q51 19 56 9" fill="none" stroke="#1a0f08" stroke-width="4.5"/><path d="M31 -48Q18 -54 14 -40Q12 -22 31 -22Q50 -22 48 -40Q45 -54 31 -48Z" fill="#cb5a72" stroke="#1a0f08" stroke-width="6"/><path d="M30 -49Q18 -52 18 -65Q31 -63 32 -50Z" fill="#a4cf4c" stroke="#1a0f08" stroke-width="4.5"/><circle cx="40" cy="-41" r="3" fill="#e58a9b"/></g><path class="k" d="M9 31Q4 58 10 71Q17 87 36 87Q55 87 62 71Q68 58 63 31M9 57Q36 61 63 57" stroke-width="34"/><path d="M96 15Q92 50 96 86M96 50H110M9 31Q4 58 10 71Q17 87 36 87Q55 87 62 71Q68 58 63 31M9 57Q36 61 63 57" transform="translate(0 2.8)" stroke-width="22"/></g><g transform="translate(307 13) rotate(7 45 45) scale(0.9)"><path d="M12 23Q47 12 48 32Q48 47 30 49Q11 51 11 66Q12 86 53 78M79 17Q75 50 79 84M79 50H93" transform="translate(0 2.9)" stroke-width="22"/></g><g transform="translate(9 113) rotate(-4 29 29) scale(0.58)"><path d="M25 13Q22 34 27 44Q32 53 50 53Q68 53 73 44Q78 34 75 13M26 31H74M50 56V82M13 85Q50 90 87 85" transform="translate(0 2.9)" stroke-width="15"/></g><g transform="translate(69 111) rotate(3 31 31) scale(0.62)"><path d="M33 2H67Q75 2 75 9V20Q75 27 67 27H33Q25 27 25 20V9Q25 2 33 2ZM10 43Q50 47 90 43M50 45V58M27 61Q75 55 75 69Q75 78 50 79Q25 80 25 88Q26 99 77 95" transform="translate(0 2.7)" stroke-width="11"/></g><g transform="translate(145 111) rotate(-3 31 31) scale(0.62)"><path d="M27 1Q24 21 29 29Q34 37 50 37Q66 37 71 29Q76 21 73 1M27 18H73M10 55Q50 60 90 55M50 57V72M25 73Q23 94 42 94H77" transform="translate(0 2.7)" stroke-width="12"/></g><g transform="translate(207 112) rotate(3 30 30) scale(0.6)"><path d="M11 18Q8 50 11 66Q14 81 27 81Q40 81 43 66Q46 50 43 18M11 48H43M67 15Q64 50 67 86M91 12Q88 50 91 88M67 50H91" transform="translate(0 2.8)" stroke-width="15"/></g><g transform="translate(282 110) rotate(-3 30 30) scale(0.61)"><path d="M29 14Q28 40 9 56M29 32Q34 47 47 54M49 35H65M67 13Q64 38 67 62M90 10Q87 38 90 66M25 74Q22 92 42 92H88" transform="translate(0 2.8)" stroke-width="14"/></g><g transform="translate(345 113) rotate(5 29 29) scale(0.58)"><path d="M48 20Q12 13 11 36V64Q12 87 52 79M13 50Q30 47 45 49M82 13Q78 50 82 88M62 50H82" transform="translate(0 2.9)" stroke-width="16"/></g></g><g class="f"><g transform="translate(4 14) rotate(-7 45 45) scale(0.9)"><path d="M10 19Q50 8 49 32Q47 70 17 91M9 56Q28 51 44 52M78 17Q74 50 78 84M78 50H92" stroke-width="19.5"/></g><g transform="translate(95 6) rotate(3 45 45) scale(0.9)"><path d="M10 24Q32 17 57 23M19 24Q23 50 18 75M47 24Q43 50 48 75M8 78Q32 85 59 77M84 17Q80 50 84 85" stroke-width="21"/></g><g transform="translate(192 4) rotate(-2 47 47) scale(0.94)"><path d="M96 15Q92 50 96 86M96 50H110M9 31Q4 58 10 71Q17 87 36 87Q55 87 62 71Q68 58 63 31M9 57Q36 61 63 57" stroke-width="22"/></g><g transform="translate(307 13) rotate(7 45 45) scale(0.9)"><path d="M12 23Q47 12 48 32Q48 47 30 49Q11 51 11 66Q12 86 53 78M79 17Q75 50 79 84M79 50H93" stroke-width="22"/></g><g transform="translate(9 113) rotate(-4 29 29) scale(0.58)"><path d="M25 13Q22 34 27 44Q32 53 50 53Q68 53 73 44Q78 34 75 13M26 31H74M50 56V82M13 85Q50 90 87 85" stroke-width="15"/></g><g transform="translate(69 111) rotate(3 31 31) scale(0.62)"><path d="M33 2H67Q75 2 75 9V20Q75 27 67 27H33Q25 27 25 20V9Q25 2 33 2ZM10 43Q50 47 90 43M50 45V58M27 61Q75 55 75 69Q75 78 50 79Q25 80 25 88Q26 99 77 95" stroke-width="11"/></g><g transform="translate(145 111) rotate(-3 31 31) scale(0.62)"><path d="M27 1Q24 21 29 29Q34 37 50 37Q66 37 71 29Q76 21 73 1M27 18H73M10 55Q50 60 90 55M50 57V72M25 73Q23 94 42 94H77" stroke-width="12"/></g><g transform="translate(207 112) rotate(3 30 30) scale(0.6)"><path d="M11 18Q8 50 11 66Q14 81 27 81Q40 81 43 66Q46 50 43 18M11 48H43M67 15Q64 50 67 86M91 12Q88 50 91 88M67 50H91" stroke-width="15"/></g><g transform="translate(282 110) rotate(-3 30 30) scale(0.61)"><path d="M29 14Q28 40 9 56M29 32Q34 47 47 54M49 35H65M67 13Q64 38 67 62M90 10Q87 38 90 66M25 74Q22 92 42 92H88" stroke-width="14"/></g><g transform="translate(345 113) rotate(5 29 29) scale(0.58)"><path d="M48 20Q12 13 11 36V64Q12 87 52 79M13 50Q30 47 45 49M82 13Q78 50 82 88M62 50H82" stroke-width="16"/></g></g></svg><button type="button" class="start">시작하기</button></div>
+  <div class="ctl"></div>
+</section>
+
+<section id="golem" data-work style="--bg:#2c3035;--ink:#eef3f7">
+  <div class="top"><h2>골렘</h2></div>
+  <div class="stage" data-k="golem" data-a="idle" data-v="-1000,-60,2090,2040"></div>
+  <div class="ctl" data-b="idle:대기,walk:걷기"></div>
+</section>
+
+<footer>게임 캐릭터와 원화의 저작권은 각 권리자에게 있습니다.</footer>
+
+<script src="spine-player.min.js"></script>
+<script>
+{
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pairs = s => Object.fromEntries((s || '').split(',').filter(Boolean).map(x => x.split('=')));
+const box = (a, pad = 0) => ({x:a[0], y:a[1], width:a[2], height:a[3], padLeft:pad, padRight:pad, padTop:pad, padBottom:pad});
+const loads = {};
+const load = k => window.SP?.[k] ? Promise.resolve() : loads[k] ||= new Promise((ok, no) => {
+  const s = document.createElement('script');
+  s.src = `works/${k}.js`; s.onload = ok; s.onerror = no; document.head.append(s);
+});
+
+// 여러 캐릭터를 WebGL 컨텍스트 하나에 그리는 넘겨 보기. SpinePlayer와 같은 이름의 메서드만 갖는다
+// 가운데는 앞뒤 모습을 나란히, 양옆은 이전/다음 캐릭터의 앞모습을 작게 보여 준다
+class Crowd {
+  constructor(host, {rigs, view, st, animation, draw, success}) {
+    const canvas = this.canvas = document.createElement('canvas');
+    canvas.style.cssText = 'width:100%;height:100%;display:block';
+    host.append(canvas);
+    this.context = new spine.ManagedWebGLRenderingContext(canvas, {alpha: true});
+    this.sceneRenderer = new spine.SceneRenderer(canvas, this.context, true);
+    this.assets = new spine.AssetManager(this.context);
+    for (const [n, raw] of Object.entries(rigs)) {
+      for (const f in raw) this.assets.setRawDataURI(`${n}/${f}`, raw[f]);
+      this.assets.loadJson(`${n}/s.json`); this.assets.loadTextureAtlas(`${n}/s.atlas`);
+    }
+    this.view = view; this.st = st; this.pos = st.index; this.speed = 0; this.onDraw = draw; this.last = performance.now();
+    this.assets.loadAll().then(() => {
+      if (this.gone) return;
+      const make = n => {
+        const json = new spine.SkeletonJson(new spine.AtlasAttachmentLoader(this.assets.get(`${n}/s.atlas`)));
+        const data = json.readSkeletonData(this.assets.get(`${n}/s.json`));
+        return {skeleton: new spine.Skeleton(data), state: new spine.AnimationState(new spine.AnimationStateData(data))};
+      };
+      this.cast = Object.keys(rigs).filter(n => n.endsWith('_f')).map(n => ({front: make(n), back: make(n.replace(/f$/, 'b'))}));
+      this.setAnimation(animation);
+      success(this); this.frame();
+    });
+  }
+  setAnimation(name) { for (const c of this.cast.flatMap(c => [c.front, c.back])) { c.skeleton.setupPose(); c.state.setAnimation(0, name, true); } }
+  pause() { this.paused = true; }
+  play() { this.paused = false; }
+  // 화면 1px이 스파인 좌표로 얼마인지
+  unit() { const {width, height} = this.canvas.getBoundingClientRect(); return Math.max(this.view[2] / width, this.view[3] / height); }
+  // 누른 곳에 있는 캐릭터가 가운데에서 몇 번째 옆인지
+  pick(clientX) {
+    const {left, width} = this.canvas.getBoundingClientRect(), at = this.view[0] + this.view[2] / 2 + (clientX - left - width / 2) * this.unit(), far = Math.abs(at);
+    return far < 240 ? 0 : Math.sign(at) * Math.min(Math.max(Math.round((far - 350) / 190), 0) + 1, 4);
+  }
+  dispose() { this.gone = true; this.assets.dispose(); this.sceneRenderer.dispose(); this.context.dispose(); }
+  frame() {
+    if (this.gone) return;
+    requestAnimationFrame(() => this.frame());
+    const now = performance.now(), step = Math.min((now - this.last) / 1000, .1), dt = this.paused ? 0 : step;
+    this.last = now;
+    // 천천히 출발해 천천히 멎는다(임계 감쇠 스프링)
+    this.speed += ((this.st.index - this.pos) * 49 - 14 * this.speed) * step;
+    this.pos = calm ? this.st.index : this.pos + this.speed * step;
+    if (this.held != null) { this.pos = this.held; this.speed = 0; }
+    const r = this.sceneRenderer, gl = this.context.gl, n = this.cast.length, [x, y, w, h] = this.view;
+    const cam = r.camera, zoom = Math.max(w / this.canvas.width, h / this.canvas.height), cx = x + w / 2, cy = y + h / 2;
+    const look = (at, s) => { cam.zoom = zoom / s; cam.position.set((cx - at) / s, cy / s, 0); };
+    look(0, 1);
+    r.resize(spine.ResizeMode.Expand);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    this.bones = [];
+    // 스켈레톤을 옮기면 머리카락 물리가 그 이동에 흔들린다. 스켈레톤은 원점에 두고 카메라만 옮긴다
+    const ease = t => t * t * (3 - 2 * t);
+    const show = ({skeleton, state}, at, s, alpha = 1) => {
+      skeleton.color.a = alpha;
+      state.update(dt); state.apply(skeleton);
+      skeleton.update(dt); skeleton.updateWorldTransform(spine.Physics.update);
+      look(at, s); r.begin(); r.drawSkeleton(skeleton); r.end();
+      if (this.st.work.bones) for (const {data, appliedPose: q} of skeleton.bones)
+        this.bones.push({data, appliedPose: {worldX: q.worldX * s + at, worldY: q.worldY * s, a: q.a * s, c: q.c * s}});
+    };
+    this.cast.map((c, i) => ({c, d: ((i - this.pos + n / 2) % n + n) % n - n / 2}))
+      .filter(({d}) => Math.abs(d) < 4.5).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))
+      .forEach(({c, d}) => {
+        const far = Math.abs(d), f = ease(Math.min(far, 1)), at = Math.sign(d) * (f * 350 + Math.max(far - 1, 0) * 190), s = 1 - .42 * f;
+        // 뒷모습은 앞모습 뒤로 들어가며 조금 작아져 다 가려진 다음 사라진다
+        const alpha = 1 - ease(Math.min(Math.max((f - .82) / .17, 0), 1));
+        if (alpha > 0) show(c.back, at + 125 * (1 - f), s * (1 - .16 * ease(f)), alpha);
+        show(c.front, at - 125 * (1 - f), s);
+      });
+    look(0, 1);
+    this.onDraw(this);
+  }
+}
+
+// 화면 근처에 온 스켈레톤만 만들고, 멀어지면 WebGL 컨텍스트를 돌려준다
+async function open(st) {
+  if (st.live) return;
+  st.live = true;
+  const {k, v, z} = st.el.dataset;
+  try { await load(k); } catch { st.live = false; st.el.dataset.msg = '작업 파일을 불러오지 못했습니다.'; return; }
+  if (!st.live || st.player) return;
+  const zoom = Object.fromEntries(Object.entries(pairs(z)).map(([n, r]) => [n, box(r.split(':').map(Number))]));
+  const host = document.createElement('div');
+  st.el.append(host);
+  const draw = p => drawRig(st, p);
+  const success = p => { if (k === 'milka') appear(p); st.el.classList.add('on'); st.ready = true; if (st.work.paused) p.pause(); };
+  if (!SP[k]['s.json']) { st.player = new Crowd(host, {rigs: SP[k], view: v.split(',').map(Number), st, animation: st.anim, draw, success}); return; }
+  st.player = new spine.SpinePlayer(host, {
+    skeleton: 's.json', atlas: 's.atlas', rawDataURIs: SP[k], animation: st.anim,
+    showControls: false, showLoading: false, alpha: true, backgroundColor: '#00000000',
+    viewport: {...box(v.split(',').map(Number)), transitionTime: .35, animations: zoom},
+    draw, success,
+    error: () => { st.el.dataset.msg = '이 브라우저에서는 재생할 수 없습니다. 오른쪽 위 유튜브로 봐 주세요.'; }
+  });
+}
+// 첫 화면: 빈 자리에서 펑 하고 변신한 밀카가 나타나고(2.8초), 다시 소심한 밀카로 돌아온다(9.4초). 그 뒤로는 두 모습을 계속 오간다
+function appear(p) {
+  const turn = p.skeleton.data.findAnimation('transform');
+  // 처음 한 번만 변신 전 모습을 숨긴다
+  const shown = turn.timelines.filter(l => l instanceof spine.AttachmentTimeline && p.skeleton.data.slots[l.slotIndex].name.startsWith('A_')).map(l => [l, l.attachmentNames]);
+  for (const [l, names] of shown) l.attachmentNames = names.map((n, i) => l.frames[i] < 2.79 ? null : n);
+  const entry = p.animationState.setAnimation(0, turn, false);
+  entry.mixDuration = 0;
+  // 연기는 2.6초에 시작한다. 글자가 다 내려올 때까지 남은 만큼 앞에서 튼다
+  entry.trackTime = calm ? 5 : 2.6 - Math.max(landed - performance.now(), 0) / 1000;
+  const loop = p.animationState.addAnimation(0, turn, true, 0);
+  loop.mixDuration = 0;
+  loop.listener = {start() { for (const [l, names] of shown) l.attachmentNames = names; }};
+}
+function close(st) {
+  st.live = st.ready = false;
+  if (!st.player) return;
+  st.player.dispose(); st.player = st.rig = null;
+  st.el.classList.remove('on'); st.el.replaceChildren();
+}
+// 뼈대를 2D 캔버스에 겹쳐 그린다: 스파인 에디터처럼 끝이 뾰족한 뼈 모양만
+function drawRig(st, p) {
+  let c = st.rig;
+  if (!st.work.bones) { if (c) { c.remove(); st.rig = null; } return; }
+  if (!c) { c = st.rig = document.createElement('canvas'); c.className = 'rig'; st.el.append(c); }
+  const W = c.width = p.canvas.width, H = c.height = p.canvas.height, cam = p.sceneRenderer.camera;
+  const g = c.getContext('2d'), u = devicePixelRatio;
+  const sx = W / (cam.viewportWidth * cam.zoom), sy = H / (cam.viewportHeight * cam.zoom);
+  const at = (x, y) => [(x - cam.position.x) * sx + W / 2, H / 2 - (y - cam.position.y) * sy];
+  g.fillStyle = getComputedStyle(st.el).color;
+  // 변신 리그는 두 캐릭터가 한 파일에 있어, 지금 보이는 쪽 뼈만 그린다
+  const now = st.el.dataset.k === 'milka' && p.animationState?.getTrack(0), t = now ? now.getAnimationTime() : 0;
+  const hidden = !now ? null : t >= 2.8 && t < 9.4 ? /^(A|FX)_/ : t < 2.8 && !now.loop ? /^/ : /^(B|FX)_/;
+  for (const b of p.bones || p.skeleton.bones) {
+    if (hidden?.test(b.data.name)) continue;
+    const q = b.appliedPose, L = b.data.length;
+    const [x, y] = at(q.worldX, q.worldY), [X, Y] = at(q.worldX + q.a * L, q.worldY + q.c * L);
+    const dx = X - x, dy = Y - y, d = Math.hypot(dx, dy);
+    if (d < 3) continue;
+    const w = Math.min(4.5 * u, d * .09) / d, mx = x + dx * .12, my = y + dy * .12;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(mx - dy * w, my + dx * w); g.lineTo(X, Y); g.lineTo(mx + dy * w, my - dx * w); g.fill();
+  }
+}
+
+// 아틀라스에서 파츠를 하나씩 오려 화면에 펼친다
+const picture = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+async function showParts(root, list) {
+  const panel = document.createElement('div'); panel.className = 'parts'; root.append(panel);
+  const cut = [];
+  for (const raw of list.flatMap(st => { const r = SP[st.el.dataset.k]; return r['s.json'] ? [r] : Object.values(r).filter((_, i, a) => i % (a.length / 2) === st.index); })) {
+    let img, name;
+    for (const line of new TextDecoder().decode(Uint8Array.from(atob(raw['s.atlas'].split(',')[1]), c => c.charCodeAt(0))).split('\n')) {
+      if (raw[line]) { img = await picture(raw[line]); continue; }
+      if (line && !line.includes(':')) { name = line; continue; }
+      const [key, v] = line.split(':');
+      if (key === 'bounds' && !/^(background|shadow_)/.test(name)) { const [x, y, w, h] = v.split(',').map(Number); cut.push({img, x, y, w, h, rot: 0}); }
+      if (key === 'rotate' && !/^(background|shadow_)/.test(name)) cut.at(-1).rot = v.trim() === 'true' ? 90 : +v;
+    }
+  }
+  for (const p of cut.sort((a, b) => b.h - a.h)) {
+    const c = p.c = document.createElement('canvas'); c.width = p.w; c.height = p.h;
+    const g = c.getContext('2d');
+    if (p.rot === 90) { g.translate(p.w, 0); g.rotate(Math.PI / 2); g.drawImage(p.img, p.x, p.y, p.h, p.w, 0, 0, p.h, p.w); }
+    else g.drawImage(p.img, p.x, p.y, p.w, p.h, 0, 0, p.w, p.h);
+    panel.append(c);
+  }
+  // 화면에 다 들어올 때까지 같은 비율로 줄인다
+  for (let k = 1; k > .02; k *= .93) {
+    for (const p of cut) p.c.style.width = Math.max(p.w * k, 6) + 'px';
+    if (panel.scrollHeight <= panel.clientHeight && cut.every(p => p.w * k <= panel.clientWidth)) break;
+  }
+}
+
+const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICON = {
+  pause: icon('M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'), play: icon('M8 5l11 7-11 7z'),
+  bone: icon('M3 21l1.200-5.500L12 11 8 18.800zM12.500 10.500l1.200-4.500L21 3l-4 6.800z'),
+  parts: icon('M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'),
+  yt: icon('M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.800 2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800zM10 15V9l5.200 3z')
+};
+
+// 첫 화면의 세로로 긴 글자. 획 굵기와 둥근 모서리는 그대로 두고 기둥 길이만 h에 맞춘다
+const GLYPH = (h, m = h / 2, a = (f, x, y) => `a36 36 0 0 ${f} ${x} ${y}`, o = -17, z = h + 17) => ({
+  F: `M72 0H0V${z}M0 ${m}H62`,
+  I: `M0 ${o}V${z}`,
+  L: `M0 ${o}V${h}H72`,
+  O: `M0 36${a(1, 72, 0)}V${h - 36}${a(1, -72, 0)}Z`,
+  P: `M0 ${z}V0H36${a(1, 36, 36)}V${m - 36}${a(1, -36, 36)}H0`,
+  R: `M0 ${z}V0H36${a(1, 36, 36)}V${m - 36}${a(1, -36, 36)}H0M36 ${m}${a(1, 36, 36)}V${z}`,
+  T: `M-6 0H78M36 0V${z}`
+});
+// 글자가 위에서 들어와 기둥이 화면 아래까지 늘어난다. 한 글자씩 조금 늦게 출발한다
+const FALL = 900, LAG = 70;
+let born = 0, landed = 0;
+function showWord(el) {
+  const text = [...el.dataset.word], wide = c => c === 'I' ? 0 : 72, ink = text.reduce((n, c) => n + wide(c), 0);
+  const W = ink + 72 * (text.length - 1), box = document.createElement('div');
+  box.className = 'word'; box.setAttribute('aria-hidden', 'true');
+  let x = 0;
+  box.innerHTML = `<svg>${text.map(c => { const p = `<path transform="translate(${x})"/>`; x += wide(c) + 72; return p; }).join('')}</svg>`;
+  el.prepend(box);
+  const svg = box.firstChild;
+  born = performance.now(); landed = calm ? born : born + FALL + LAG * (text.length - 1);
+  const paint = now => {
+    const H = (W + 34) * box.clientHeight / box.clientWidth - 34;
+    svg.setAttribute('viewBox', `-17 -17 ${W + 34} ${H + 34}`);
+    [...svg.children].forEach((p, i) => {
+      const t = now >= landed ? 1 : Math.min(Math.max((now - born - i * LAG) / FALL, 0), 1), e = 1 - (1 - t) ** 4;
+      const h = 150 + (H - 150) * e, y = -260 * (1 - e);
+      p.setAttribute('d', GLYPH(h)[text[i]]); p.style.translate = `0 ${y}px`;
+    });
+  };
+  const tick = now => { paint(now); if (now < landed) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  new ResizeObserver(() => paint(performance.now())).observe(box);
+}
+
+const all = new Map();
+for (const root of document.querySelectorAll('[data-work]')) {
+  const work = {paused: calm, bones: false};
+  if (root.dataset.word) showWord(root);
+  const list = [...root.querySelectorAll('.stage')].map(el => {
+    const v = el.dataset.v.split(',');
+    if (!el.style.getPropertyValue('--ar')) el.style.setProperty('--ar', v[2] / v[3]);
+    el.dataset.msg = root.dataset.word ? '' : '불러오는 중';
+    const st = {el, work, anim: el.dataset.a};
+    all.set(el, st);
+    return st;
+  });
+  const ctl = root.querySelector('.ctl');
+  const button = (label, on, act, svg) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    if (svg) { b.innerHTML = svg; b.className = 'i'; b.title = label; b.setAttribute('aria-label', label); } else b.textContent = label;
+    if (on !== null) b.setAttribute('aria-pressed', on);
+    b.onclick = () => act(b); ctl.append(b); return b;
+  };
+  const setPaused = v => {
+    work.paused = v;
+    pause.innerHTML = v ? ICON.play : ICON.pause; pause.title = v ? '재생' : '멈춤'; pause.setAttribute('aria-label', pause.title);
+    for (const s of list) if (s.ready) v ? s.player.pause() : s.player.play();
+  };
+  const picks = (ctl.dataset.b || '').split(',').filter(Boolean).map((x, i) => {
+    const [name, label] = x.split(':');
+    return button(label, i === 0, b => {
+      picks.forEach(p => p.setAttribute('aria-pressed', p === b));
+      for (const s of list) {
+        s.anim = pairs(s.el.dataset.m)[name] || name;
+        if (s.ready) s.player.setAnimation(s.anim, true);
+      }
+      setPaused(false);
+    });
+  });
+  const pause = button(calm ? '재생' : '멈춤', null, () => setPaused(!work.paused), calm ? ICON.play : ICON.pause);
+  const names = list[0].el.dataset.names?.split(',');
+  if (names) {
+    const [st] = list, n = names.length, who = document.createElement('p');
+    who.className = 'who'; st.index = 0;
+    const wrap = i => ((i % n) + n) % n;
+    const go = dir => {
+      st.index = wrap(st.index + dir);
+      // 끝에서 처음으로 넘어갈 때도 가까운 쪽으로 돈다
+      const p = st.player; if (p) p.pos += Math.round((st.index - p.pos) / n) * n;
+      who.textContent = names[st.index];
+    };
+    root.append(who); go(0);
+    root.addEventListener('keydown', e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d && !root.classList.contains('showparts')) go(d); });
+    // 캐릭터를 누르면 그 캐릭터가 가운데로 오고, 옆으로 끌면 손을 따라 넘어간다
+    const el = st.el;
+    el.tabIndex = 0; el.setAttribute('role', 'group'); el.setAttribute('aria-label', '캐릭터를 누르거나 옆으로 끌어서 넘기기');
+    let x0 = null, from = 0, moved = 0;
+    el.onpointerdown = e => { if (!st.ready || e.button) return; x0 = e.clientX; from = st.player.pos; moved = 0; el.setPointerCapture(e.pointerId); };
+    el.onpointermove = e => {
+      if (!st.ready) return;
+      if (x0 === null) { el.style.cursor = st.player.pick(e.clientX) ? 'pointer' : ''; return; }
+      moved = e.clientX - x0;
+      if (Math.abs(moved) < 6 && st.player.held == null) return;
+      el.style.cursor = 'grabbing';
+      st.player.held = from - moved * st.player.unit() / 300;
+      who.textContent = names[wrap(Math.round(st.player.held))];
+    };
+    // 트랙패드로 옆으로 밀면 브라우저 뒤로 가기 대신 캐릭터를 넘긴다. 한 번 밀 때 한 명
+    let pushed = 0, lastPush = 0, turned = false;
+    root.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (e.timeStamp - lastPush > 160) { pushed = 0; turned = false; }
+      lastPush = e.timeStamp; pushed += e.deltaX;
+      if (turned || Math.abs(pushed) < 40 || root.classList.contains('showparts')) return;
+      turned = true; go(Math.sign(pushed));
+    }, {passive: false});
+    el.onpointerup = el.onpointercancel = e => {
+      if (x0 === null) return;
+      x0 = null; el.style.cursor = '';
+      const p = st.player; if (!p) return;
+      if (p.held == null) { if (e.type === 'pointerup') go(p.pick(e.clientX)); return; }
+      // 조금만 끌어도 한 명은 넘어간다
+      p.pos = p.held; p.held = null;
+      const d = Math.round(p.pos) - Math.round(from);
+      st.index = wrap(Math.round(from)); go(d || (Math.abs(moved) > 40 ? -Math.sign(moved) : 0));
+    };
+  }
+  button('뼈대 보기', false, b => {
+    work.bones = !work.bones; b.setAttribute('aria-pressed', work.bones); root.classList.toggle('bones', work.bones);
+  }, ICON.bone);
+  button('파츠 보기', false, async b => {
+    const on = root.classList.toggle('showparts');
+    b.setAttribute('aria-pressed', on);
+    root.querySelector('.parts')?.remove();
+    if (on) showParts(root, list);
+  }, ICON.parts);
+  for (const [to, cls, label] of [[root.previousElementSibling, 'down up', '이전 작품으로'], [root.nextElementSibling, 'down', '다음 작품으로']])
+    if (to?.matches('[data-work]')) root.insertAdjacentHTML('beforeend', `<a class="${cls}" href="#${to.id}" aria-label="${label}">${icon('M5 9l7 7 7-7-1.600-1.600L12 12.800 6.600 7.400z')}</a>`);
+  const top = root.querySelector('.top');
+  if (top.dataset.yt) top.insertAdjacentHTML('beforeend', `<a class="yt" href="https://youtu.be/${top.dataset.yt}" target="_blank" rel="noopener" title="유튜브 영상" aria-label="유튜브 영상">${ICON.yt}</a>`);
+}
+const near = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && open(all.get(e.target))), {rootMargin: '300px'});
+const far = new IntersectionObserver(es => es.forEach(e => e.isIntersecting || close(all.get(e.target))), {rootMargin: '700px'});
+open(all.values().next().value); // 첫 화면은 화면 감지를 기다리지 않고 바로 불러온다
+for (const el of all.keys()) { near.observe(el); far.observe(el); }
+}
+</script>
+</body>
+</html>
