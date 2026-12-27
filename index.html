@@ -27,7 +27,8 @@ section:has(.ctl button:not(.i)) h2{bottom:calc(var(--pad) + 46px)}
 #days .stage{inset:9vh 0 14vh;-webkit-mask:linear-gradient(90deg,transparent 7%,#000 24%,#000 76%,transparent 93%);mask:linear-gradient(90deg,transparent 7%,#000 24%,#000 76%,transparent 93%);touch-action:pan-y}
 .who{position:absolute;z-index:2;inset:auto 0 calc(var(--pad) + 28px);font-size:17px;text-align:center;pointer-events:none}
 .showparts .who{visibility:hidden}
-#imoogi .stage{inset:0}
+/* 포효 이펙트가 제목과 아이콘까지 번지지 않게 네모 화면 안에서만 보인다 */
+#imoogi .stage{inset:10vh 6vw 17vh;overflow:hidden;background:#3e464a}
 #milka .stage{bottom:64px}
 #milka .ctl{display:none}
 /* 아래로 까딱이는 화살표. 누르면 다음 작품으로 간다. 첫 화면에서는 글자가 다 내려온 뒤 나타난다 */
@@ -98,6 +99,7 @@ svg{width:22px;height:22px;fill:currentColor;display:block}
 footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font-size:13px}
 @media(max-width:700px){
  .stage,.set,#monsters .set{inset:84px 0 148px}
+ #imoogi .stage{inset:84px 16px 148px}
  #milka .stage{bottom:64px}
  .word{inset:var(--pad) 0 64px;width:78vw}
  section:not(#milka) .down{bottom:66px}
@@ -147,8 +149,8 @@ footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font
 
 <section id="moa" data-work style="--bg:#1d3b26;--ink:#fdf3dc">
   <div class="top" data-yt="gHS6n7hlSB8"><h2>시조새</h2></div>
-  <div class="stage" data-k="moa" data-a="final" data-v="-930,-900,4620,6420"></div>
-  <div class="ctl" data-b="final:서성이기,idle:대기"></div>
+  <div class="stage" data-k="moa" data-a="idle" data-v="-930,-900,4620,6420"></div>
+  <div class="ctl"></div>
 </section>
 
 <section id="scorpion" data-work style="--bg:#33271f;--ink:#f3e6d8">
@@ -159,8 +161,8 @@ footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font
 
 <section id="quaggan" data-work style="--bg:#c3cccd;--ink:#14262b">
   <div class="top" data-yt="HdGry9sa81I"><h2>쿼간</h2></div>
-  <div class="stage" data-k="quaggan" data-a="walk" data-v="-2950,-260,4960,4120"></div>
-  <div class="ctl" data-b="walk:걷기,walk3:빠른 걷기,idle:대기"></div>
+  <div class="stage" data-k="quaggan" data-a="walk3" data-v="-3100,-260,5110,4120"></div>
+  <div class="ctl" data-b="walk3:걷기,idle:대기"></div>
 </section>
 
 <section id="monsters" data-work style="--bg:#d8d3c8;--ink:#211d18">
@@ -176,7 +178,7 @@ footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font
 
 <section id="imoogi" data-work style="--bg:#4a5358;--ink:#fff">
   <div class="top"><h2>KUMI 이무기</h2></div>
-  <div class="stage" data-k="imoogi" data-a="idle" data-v="-2800,-2850,8500,5150"></div>
+  <div class="stage" data-k="imoogi" data-a="idle" data-v="-2300,-1975,7500,3760"></div>
   <div class="ctl" data-b="idle:대기,chase_attack2:추격,chase_start:포효"></div>
 </section>
 
