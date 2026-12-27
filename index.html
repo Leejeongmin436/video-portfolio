@@ -62,7 +62,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 svg{width:22px;height:22px;fill:currentColor;display:block}
 #kumi .stage{inset:auto 0 13%;margin-inline:auto;height:68%;max-width:100%;aspect-ratio:var(--ar)}
 #kumi .stage{--m:radial-gradient(ellipse 52% 48% at 100% 86%,transparent 48%,#000 100%),linear-gradient(0deg,transparent,#000 16%);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
-.phone{--h:min(79vh - 24px,(100vw - 72px)/.5686);box-sizing:content-box;position:absolute;inset:0;margin:auto;height:var(--h);width:calc(var(--h)*.5686);border:12px solid #15171a;border-radius:52px;background:#15171a;box-shadow:0 0 0 2px #565b60,0 24px 60px #0005}
+.phone{--h:min(79vh - 24px,(100vw - 72px)/var(--r,.5686));box-sizing:content-box;position:absolute;inset:0;margin:auto;height:var(--h);width:calc(var(--h)*var(--r,.5686));border:12px solid #15171a;border-radius:52px;background:#15171a;box-shadow:0 0 0 2px #565b60,0 24px 60px #0005}
 .phone::before,.phone i{content:"";position:absolute;z-index:-1;width:4px;background:#3a3e42;border-radius:2px}
 .phone::before{right:-17px;top:24%;height:11%}
 .phone i{left:-17px;top:20%;height:8%}
@@ -85,9 +85,11 @@ svg{width:22px;height:22px;fill:currentColor;display:block}
 @keyframes float{from{transform:translateY(-1%)}to{transform:translateY(4.1%)}}
 @media(prefers-reduced-motion:reduce){.logo{animation:none}}
 #capi .stage{inset:0;border-radius:40px;background:#c0cc6c;overflow:hidden}
+/* 영상 위아래에는 검은 띠가 있고 실제 그림은 2:3이다. 핸드폰을 그림 비율에 맞춰 띠만 잘라 낸다 */
+#siworld .phone{--r:.6667}
 .screen{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:40px;background:#000;color:#fff;overflow:hidden;cursor:pointer}
 .screen video{width:100%;height:100%;object-fit:cover;display:block}
-.screen svg{position:absolute;right:18px;bottom:calc(3.7% - 11px);opacity:.75}
+.screen svg{position:absolute;left:20px;bottom:20px;opacity:.95;filter:drop-shadow(0 0 2px #000c) drop-shadow(0 1px 4px #0009)}
 .screen[aria-pressed=true] .off,.screen[aria-pressed=false] .on{display:none}
 #monsters .set{inset:14vh 0 17vh}
 #monsters .stage{margin-inline:-4.4vw}
@@ -101,7 +103,7 @@ footer{background:#08151d;color:#b9c9cc;padding:28px 20px;text-align:center;font
  section:not(#milka) .down{bottom:66px}
  #days .stage{inset:60px 0 190px;-webkit-mask:none;mask:none}
  #kumi .stage{height:auto;width:100%;bottom:22%}
- .phone{--h:min(100svh - 264px,(100vw - 96px)/.5686);inset:72px 0 136px}
+ .phone{--h:min(100svh - 264px,(100vw - 96px)/var(--r,.5686));inset:72px 0 136px}
  .who{bottom:calc(var(--pad) + 113px)}
  .ctl{gap:16px}
  .ctl .i{margin-left:-16px}
